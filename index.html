@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Get Started ‚Äî LC Accountants</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:      #1F2E57;
+      --navy-mid:  #2a3d6e;
+      --gold:      #C9A84C;
+      --gold-light:#e8c97a;
+      --gold-pale: #f5edd4;
+      --white:     #ffffff;
+      --off-white: #F7F6F2;
+      --text-body: #2c2c2c;
+      --text-muted:#6b6b6b;
+      --border:    #ddd8cc;
+      --input-bg:  #fdfcfa;
+      --error:     #c0392b;
+    }
+    html { font-size: 16px; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--text-body); min-height: 100vh; display: flex; flex-direction: column; }
+
+    .top-bar { background: var(--navy); padding: 0 2rem; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .top-bar-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--white); letter-spacing: 0.04em; text-decoration: none; }
+    .top-bar-logo span { color: var(--gold); }
+    .top-bar-tag { font-size: 0.7rem; font-weight: 300; color: rgba(255,255,255,0.5); letter-spacing: 0.12em; text-transform: uppercase; }
+    .gold-rule { height: 3px; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 60%, transparent 100%); }
+
+    .hero { background: var(--navy); padding: 3rem 2rem 2.5rem; text-align: center; }
+    .hero-eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 500; color: var(--white); line-height: 1.2; margin-bottom: 0.9rem; }
+    .hero p { font-size: 0.92rem; font-weight: 300; color: rgba(255,255,255,0.65); max-width: 440px; margin: 0 auto; line-height: 1.7; }
+
+    .progress-wrap { background: var(--navy); padding: 0 2rem 1.75rem; display: flex; justify-content: center; }
+    .progress-track { display: flex; align-items: flex-start; max-width: 400px; width: 100%; }
+    .step-dot { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; position: relative; }
+    .step-dot:not(:last-child)::after { content: ''; position: absolute; top: 11px; left: calc(50% + 12px); right: calc(-50% + 12px); height: 1px; background: rgba(255,255,255,0.2); transition: background 0.3s; }
+    .step-dot.done:not(:last-child)::after { background: var(--gold); }
+    .dot-circle { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3); background: transparent; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.4); transition: all 0.25s; }
+    .step-dot.active .dot-circle { border-color: var(--gold); background: var(--gold); color: var(--navy); }
+    .step-dot.done .dot-circle { border-color: var(--gold); background: transparent; color: var(--gold); }
+    .dot-label { font-size: 0.58rem; font-weight: 400; letter-spacing: 0.05em; color: rgba(255,255,255,0.3); text-transform: uppercase; white-space: nowrap; transition: color 0.25s; text-align: center; }
+    .step-dot.active .dot-label { color: var(--gold); }
+    .step-dot.done .dot-label { color: rgba(255,255,255,0.45); }
+
+    .main { flex: 1; display: flex; justify-content: center; padding: 2.5rem 1.5rem 4rem; }
+    .card { background: var(--white); border-radius: 14px; box-shadow: 0 4px 32px rgba(31,46,87,0.10), 0 1px 4px rgba(31,46,87,0.06); width: 100%; max-width: 560px; overflow: hidden; }
+
+    .step { display: none; }
+    .step.active { display: block; }
+    .card-inner { padding: 2.5rem 2.5rem 1.5rem; }
+
+    .section-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; display: flex; align-items: center; gap: 0.6rem; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .question-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500; color: var(--navy); margin-bottom: 0.3rem; line-height: 1.3; }
+    .question-sub { font-size: 0.8rem; font-weight: 300; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill-btn { padding: 0.5rem 1.05rem; border-radius: 30px; border: 1.5px solid #ddd8cc; background: #f4f3ef; color: #3a3a3a; font-family: 'DM Sans', sans-serif; font-size: 0.83rem; font-weight: 400; cursor: pointer; transition: all 0.15s; user-select: none; line-height: 1; }
+    .pill-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .pill-btn.selected { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .pill-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.5rem; font-weight: 300; }
+    .pill-error { font-size: 0.75rem; color: var(--error); margin-top: 0.5rem; display: none; }
+    .pill-error.show { display: block; }
+
+    .nav-wrap { padding: 1.25rem 2.5rem 2.25rem; display: flex; gap: 0.75rem; }
+    .btn-back { flex: 0 0 auto; height: 50px; padding: 0 1.25rem; border: 1.5px solid var(--border); border-radius: 9px; background: transparent; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; cursor: pointer; transition: all 0.15s; }
+    .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+    .btn-next { flex: 1; height: 50px; background: var(--navy); color: var(--white); border: none; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 500; letter-spacing: 0.03em; cursor: pointer; transition: background 0.15s; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .btn-next:hover { background: var(--navy-mid); }
+    .btn-next::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); opacity: 0.7; }
+    .btn-next:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .field { margin-bottom: 1.25rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--navy); margin-bottom: 0.4rem; }
+    label .req { color: var(--gold); margin-left: 2px; }
+    input[type="text"], input[type="email"], input[type="tel"], select { width: 100%; height: 46px; padding: 0 0.9rem; border: 1.5px solid var(--border); border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text-body); background: var(--input-bg); outline: none; appearance: none; -webkit-appearance: none; transition: border-color 0.18s, box-shadow 0.18s; }
+    input:focus, select:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(31,46,87,0.09); }
+    input.error, select.error { border-color: var(--error); }
+    .field-error { font-size: 0.75rem; color: var(--error); margin-top: 0.3rem; display: none; }
+    .field-error.show { display: block; }
+    .select-wrap { position: relative; }
+    .select-wrap::after { content: ''; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--text-muted); pointer-events: none; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .privacy { margin: 0.25rem 0 1.25rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 300; line-height: 1.6; display: flex; gap: 0.5rem; align-items: flex-start; }
+    .privacy svg { flex-shrink: 0; margin-top: 2px; opacity: 0.45; }
+
+    .tick-circle { width: 64px; height: 64px; border-radius: 50%; background: var(--gold-pale); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+
+    footer { text-align: center; padding: 1.25rem; font-size: 0.72rem; color: var(--text-muted); font-weight: 300; }
+    footer a { color: var(--navy); text-decoration: none; }
+
+    @media (max-width: 560px) {
+      .hero { padding: 2.5rem 1.25rem 2rem; }
+      .card-inner { padding: 1.75rem 1.5rem 1.25rem; }
+      .nav-wrap { padding: 1rem 1.5rem 1.75rem; }
+      .row-2 { grid-template-columns: 1fr; gap: 0; }
+      #thank-you { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a class="top-bar-logo" href="#">LC <span>Accountants</span></a>
+    <span class="top-bar-tag">Darwin, NT</span>
+  </div>
+  <div class="gold-rule"></div>
+
+  <div class="hero">
+    <p class="hero-eyebrow">Let's get started</p>
+    <h1>Tell us about your business</h1>
+    <p>A few quick questions so we can make sure we're the right fit ‚Äî then we'll be in touch.</p>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="step-dot active" id="dot-1"><div class="dot-circle">1</div><span class="dot-label">Turnover</span></div>
+      <div class="step-dot" id="dot-2"><div class="dot-circle">2</div><span class="dot-label">Structure</span></div>
+      <div class="step-dot" id="dot-3"><div class="dot-circle">3</div><span class="dot-label">Experience</span></div>
+      <div class="step-dot" id="dot-4"><div class="dot-circle">4</div><span class="dot-label">Struggles</span></div>
+      <div class="step-dot" id="dot-5"><div class="dot-circle">5</div><span class="dot-label">Book</span></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="card" id="form-card">
+
+      <!-- STEP 1 -->
+      <div class="step active" id="step-1">
+        <div class="card-inner">
+          <div class="section-label">About your business</div>
+          <p class="question-title">What's your approximate annual turnover?</p>
+          <p class="question-sub">Select the range that best applies.</p>
+          <div class="pill-group" id="pills-turnover">
+            <button type="button" class="pill-btn" data-value="Under $100k">Under $100k</button>
+            <button type="button" class="pill-btn" data-value="$100k ‚Äì $500k">$100k ‚Äì $500k</button>
+            <button type="button" class="pill-btn" data-value="$500k ‚Äì $2M">$500k ‚Äì $2M</button>
+            <button type="button" class="pill-btn" data-value="$2M ‚Äì $5M">$2M ‚Äì $5M</button>
+            <button type="button" class="pill-btn" data-value="$5M+">$5M+</button>
+          </div>
+          <div class="pill-error" id="err-turnover">Please select an option to continue.</div>
+        </div>
+        <div class="nav-wrap"><button class="btn-next" onclick="nextStep(1)">Next &rarr;</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" id="step-2">
+        <div class="card-inner">
+          <div class="section-label">About your business</div>
+          <p class="question-title">What's your current business structure?</p>
+          <p class="question-sub">Not sure? Pick the closest match.</p>
+          <div class="pill-group" id="pills-structure">
+            <button type="button" class="pill-btn" data-value="Sole trader">Sole trader</button>
+            <button type="button" class="pill-btn" data-value="Partnership">Partnership</button>
+            <button type="button" class="pill-btn" data-value="Company (Pty Ltd)">Company (Pty Ltd)</button>
+            <button type="button" class="pill-btn" data-value="Trust">Trust</button>
+            <button type="button" class="pill-btn" data-value="Not set up yet">Not set up yet</button>
+          </div>
+          <div class="pill-error" id="err-structure">Please select an option to continue.</div>
+        </div>
+        <div class="nav-wrap">
+          <button class="btn-back" onclick="prevStep(2)">&larr;</button>
+          <button class="btn-next" onclick="nextStep(2)">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" id="step-3">
+        <div class="card-inner">
+          <div class="section-label">About your business</div>
+          <p class="question-title">How long have you been in business?</p>
+          <p class="question-sub">Or how long you're planning to be, if you're just starting out.</p>
+          <div class="pill-group" id="pills-years">
+            <button type="button" class="pill-btn" data-value="Just starting out">Just starting out</button>
+            <button type="button" class="pill-btn" data-value="1 ‚Äì 3 years">1 ‚Äì 3 years</button>
+            <button type="button" class="pill-btn" data-value="3 ‚Äì 7 years">3 ‚Äì 7 years</button>
+            <button type="button" class="pill-btn" data-value="7+ years">7+ years</button>
+          </div>
+          <div class="pill-error" id="err-years">Please select an option to continue.</div>
+        </div>
+        <div class="nav-wrap">
+          <button class="btn-back" onclick="prevStep(3)">&larr;</button>
+          <button class="btn-next" onclick="nextStep(3)">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" id="step-4">
+        <div class="card-inner">
+          <div class="section-label">Where we can help</div>
+          <p class="question-title">What's your biggest challenge right now?</p>
+          <p class="question-sub">Select all that apply.</p>
+          <div class="pill-group" id="pills-struggles">
+            <button type="button" class="pill-btn" data-value="Keeping on top of tax">Keeping on top of tax</button>
+            <button type="button" class="pill-btn" data-value="Cash flow management">Cash flow management</button>
+            <button type="button" class="pill-btn" data-value="Understanding my numbers">Understanding my numbers</button>
+            <button type="button" class="pill-btn" data-value="Growing the business">Growing the business</button>
+            <button type="button" class="pill-btn" data-value="Getting set up correctly">Getting set up correctly</button>
+          </div>
+          <p class="pill-hint">You can select more than one.</p>
+          <div class="pill-error" id="err-struggles">Please select at least one option.</div>
+        </div>
+        <div class="nav-wrap">
+          <button class="btn-back" onclick="prevStep(4)">&larr;</button>
+          <button class="btn-next" onclick="nextStep(4)">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- STEP 5 ‚Äî BOOK A CHAT -->
+      <div class="step" id="step-5">
+        <div class="card-inner" style="text-align:center; padding-top:3rem; padding-bottom:2rem;">
+          <div class="tick-circle" style="margin-bottom:1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <path d="M6 14l6 6 10-10" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="section-label" style="justify-content:center;">Thanks for telling us about your business</div>
+          <p class="question-title" style="font-size:1.5rem; margin-bottom:0.5rem;">Book an initial chat</p>
+          <p class="question-sub" style="max-width:380px; margin:0 auto 2rem; text-align:center;">Based on your answers, we'd love to learn more. Pick a time that works for you and we'll have a no-obligation conversation about how we can help.</p>
+          <a href="https://outlook.office.com/book/InitialConsult@lcaccountants.com.au/s/aqS8dge65Eqny_cF6pkoWw2?ismsaljsauthenabled" target="_blank" rel="noopener" class="btn-next" style="display:inline-flex; width:auto; padding:0 2.5rem; text-decoration:none; border-radius:9px; font-size:0.95rem;">
+            Book a time &rarr;
+          </a>
+          <p style="font-size:0.75rem; color:var(--text-muted); font-weight:300; margin-top:1.25rem;">You'll be taken to our Outlook booking page.</p>
+        </div>
+        <div class="nav-wrap" style="justify-content:flex-start;">
+          <button class="btn-back" onclick="prevStep(5)">&larr;</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 LC Accountants &nbsp;¬∑&nbsp; 11/5 Westralia St, Stuart Park NT &nbsp;¬∑&nbsp;
+    <a href="mailto:info@lcaccountants.com.au">info@lcaccountants.com.au</a>
+  </footer>
+
+  <script>
+    // Microsoft Forms submission config
+    const FORMS_ID = 'MhpwfMfQJUSRmMlDthGdMlZoTlsiI8pOlDejUVwB3gFURjBSMjFRTFFOVFZSV0E2UzRZUk5MTUtOSC4u';
+    const Q_TURNOVER  = 'r5f1ab905d6dd448b990e04c5ff4a59ee';
+    const Q_STRUCTURE = 'r9b71882063fe44eea63dc763cde8b4f2';
+    const Q_YEARS     = 'r54db2d54ae7b4351b70484ff277f2680';
+    const Q_STRUGGLES = 'r673d33cb3a864eb5be960ccb028be854';
+    const Q_SOURCE    = 'rab155cb797494498b6ea4679831d57cc';
+
+    const answers = { turnover: null, structure: null, years: null, struggles: [] };
+
+    // Single-select pill groups
+    ['pills-turnover','pills-structure','pills-years'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        document.querySelectorAll('#' + id + ' .pill-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      });
+    });
+
+    // Multi-select
+    document.getElementById('pills-struggles').addEventListener('click', e => {
+      const btn = e.target.closest('.pill-btn');
+      if (btn) btn.classList.toggle('selected');
+    });
+
+    function updateDots(step) {
+      for (let i = 1; i <= 5; i++) {
+        const d = document.getElementById('dot-' + i);
+        d.classList.remove('active','done');
+        if (i < step) d.classList.add('done');
+        else if (i === step) d.classList.add('active');
+      }
+    }
+
+    function showStep(n) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('step-' + n).classList.add('active');
+      updateDots(n);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // When reaching step 5, silently send quiz data to Power Automate
+      if (n === 5) sendToSharePoint();
+    }
+
+    function validateStep(step) {
+      const configs = {
+        1: { group: 'pills-turnover', err: 'err-turnover', key: 'turnover', multi: false },
+        2: { group: 'pills-structure', err: 'err-structure', key: 'structure', multi: false },
+        3: { group: 'pills-years', err: 'err-years', key: 'years', multi: false },
+        4: { group: 'pills-struggles', err: 'err-struggles', key: 'struggles', multi: true },
+      };
+      const c = configs[step];
+      if (!c) return true;
+      const sel = document.querySelectorAll('#' + c.group + ' .pill-btn.selected');
+      if (sel.length === 0) { document.getElementById(c.err).classList.add('show'); return false; }
+      document.getElementById(c.err).classList.remove('show');
+      if (c.multi) answers[c.key] = Array.from(sel).map(b => b.dataset.value);
+      else answers[c.key] = sel[0].dataset.value;
+      return true;
+    }
+
+    function nextStep(from) { if (validateStep(from)) showStep(from + 1); }
+    function prevStep(from) { showStep(from - 1); }
+
+    async function sendToSharePoint() {
+      try {
+        const formData = new FormData();
+        formData.append(Q_TURNOVER,  answers.turnover || '');
+        formData.append(Q_STRUCTURE, answers.structure || '');
+        formData.append(Q_YEARS,     answers.years || '');
+        formData.append(Q_STRUGGLES, answers.struggles.join(', ') || '');
+        formData.append(Q_SOURCE,    'Social Media ‚Äî Pricing Guide Freebie');
+
+        const submitUrl = 'https://forms.office.com/formsvr/FormsWebSurvey.ashx?id=' + FORMS_ID;
+        await fetch(submitUrl, {
+          method: 'POST',
+          body: formData,
+          mode: 'no-cors'
+        });
+      } catch (e) {}
+    }
+
+  </script>
+</body>
+</html>
